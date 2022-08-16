@@ -24,6 +24,10 @@ docker system prune
 
 # Work on an issue
 
+## Python version
+
+Make sure you use Python 3.9 or 3.10
+
 ## Workspace directory
 
 Open VSCode, connect to C3_backend, and open terminal.
