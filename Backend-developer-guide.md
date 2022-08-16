@@ -24,9 +24,19 @@ docker system prune
 
 # Work on an issue
 
-## Create a directory dedicated to your issue, suffixing it with your initials
+## Workspace directory
+
+Open VSCode, connect to C3_backend, and open terminal.
+Create a directory dedicated to your issue, suffixing it with your initials
 
 ```bash
 mkdir $HOME/issue_137_lg
 cd $HOME/issue_137_lg
 ```
+
+Open the newly created folder in VSCode explorer.
+
+## Get the code
+
+Clone the repo and switch to the issue branch. Use ctrl-shift-P in VSCode and type `git clone`. Then allow VSCode to access your own repositories. Then select yaptide/yaptide repo. This would save you from the pain of logging in every time you want to push a commit, especially if you have 2FA enabled. Finally switch to the dedicated branch.
+
