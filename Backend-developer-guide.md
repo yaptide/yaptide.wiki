@@ -82,3 +82,13 @@ Open a new terminal in VSCode, activate venv, and start Flask server:
 source venv/bin/activate
 FLASK_APP=yaptide.application flask run
 ```
+
+## Run some tests
+
+After activating venv, call 
+
+```bash
+python yaptide/examples/call_api_example.py
+```
+
+# TODO - how to connect frontend to the backend
