@@ -72,4 +72,9 @@ celery --app yaptide.celery.worker worker -P threads --loglevel=info
 
 ### Flask
 
-Open new terminal in VSCode
+Open a new terminal in VSCode, activate venv, and start Flask server:
+
+```bash
+source venv/bin/activate
+FLASK_APP=yaptide.application flask run
+```
