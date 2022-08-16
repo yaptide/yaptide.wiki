@@ -7,7 +7,7 @@ Host C3_frontend
 
 Host C3_backend
   HostName 30.30.30.8
-  ProxyJump 149.156.182.181
+  ProxyJump C3_frontend
   User ubuntu
 ```
 
