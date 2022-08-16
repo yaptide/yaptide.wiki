@@ -40,7 +40,13 @@ Open the newly created folder in VSCode explorer.
 
 Clone the repo and switch to the issue branch. Use ctrl-shift-P in VSCode and type `git clone`. Then allow VSCode to access your own repositories. Then select yaptide/yaptide repo. This would save you from the pain of logging in every time you want to push a commit, especially if you have 2FA enabled. Finally switch to the dedicated branch.
 
-## Start necessary services:
+Remember to pull the submodules as well, by typing in the directory where repo was cloned (`$HOME/issue_137_lg/yaptide`):
+
+```bash
+git submodule update --init
+```
+
+## Necessary services
 
 ### Redis
 Redis - adjust port numbers if needed
@@ -63,3 +69,7 @@ Start celery:
 ```bash
 celery --app yaptide.celery.worker worker -P threads --loglevel=info
 ```
+
+### Flask
+
+Open new terminal in VSCode
