@@ -53,9 +53,17 @@ git submodule update --init
 ## Necessary services
 
 ### Redis
-Redis - adjust port numbers if needed
+Redis - if the
 ```bash
-docker run -dp 6379:6379 redis
+docker run --detach --publish-all redis
+```
+
+This will publish all open container ports (including 6379) to random ports.
+To figure out which ports have been published, type `docker ps`:
+```bash
+ubuntu@test-backend:~/issue_193_lg/yaptide$ docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+8d575db237b6   redis     "docker-entrypoint.s…"   56 seconds ago   Up 55 seconds   0.0.0.0:49153->6379/tcp, :::49153->6379/tcp   laughing_neumann
 ```
 
 ### Celery
