@@ -77,18 +77,18 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Start celery:
+Start celery, using custom redis ports:
 ```bash
-celery --app yaptide.celery.worker worker -P threads --loglevel=info
+CELERY_BROKER_URL=redis://localhost:49153/0 CELERY_RESULT_BACKEND=redis://localhost:49153/0 celery --app yaptide.celery.worker worker -P threads --loglevel=info
 ```
 
 ### Flask
 
-Open a new terminal in VSCode, activate venv, and start Flask server:
+Open a new terminal in VSCode, activate venv, and start Flask server on a random port (note final part of the command, `--port '0'`):
 
 ```bash
 source venv/bin/activate
-FLASK_APP=yaptide.application flask run
+FLASK_APP=yaptide.application CELERY_BROKER_URL=redis://localhost:49153/0 CELERY_RESULT_BACKEND=redis://localhost:49153/0  flask run --port '0'
 ```
 
 ## Run some tests
