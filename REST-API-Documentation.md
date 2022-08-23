@@ -27,8 +27,8 @@ Allows registration of new users
 **Request JSON:**
 ```json
 {
-    "login_name": <string>,
-    "password": <string>
+    "login_name": "<string>",
+    "password": "<string>"
 }
 ```
 **Response JSON:**
