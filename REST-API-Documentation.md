@@ -38,26 +38,39 @@ Successful response (code 201)
     "message": "User created"
 }
 ```
-Validation error (code 400)
+Error response (codes 400, 403, 500)
 ```json
 {
-    "message": "Wrong data provided"
-}
-```
-User existing error (code 403)
-```json
-{
-    "message": "User existing"
-}
-```
-Server error (code 500)
-```json
-{
-    "message": "Internal server error"
+    "message": "[message content]"
 }
 ```
 
 ### Route `'/auth/login'`
+#### Method `POST`
+Allows user to login - server sets refresh and access tokens in cookies
+
+**Request JSON:**
+```json
+{
+    "login_name": "<string>",
+    "password": "<string>"
+}
+```
+**Response JSON:**
+Successful response (code 202)
+```json
+{
+    "message": "Successfully logged in"
+    "access_exp": "<int>",
+    "refresh_exp": "<int>",
+}
+```
+Error response (codes 400, 401, 500)
+```json
+{
+    "message": "[message content]"
+}
+```
 
 ### Route `'/auth/refresh'`
 
