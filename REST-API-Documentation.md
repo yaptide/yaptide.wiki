@@ -5,7 +5,7 @@
 ### Route `/`
 
 #### Method `GET`
-This route allows to check if server is alive.
+Allows to check if server is alive.
 
 ##### Response code: 200
 ```json
