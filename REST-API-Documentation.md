@@ -30,7 +30,7 @@ Allows registration of new users
 **Response JSON for codes: 201, 400, 403, 500**
 ```json
 {
-    "message": "[message content]"
+    "message": "<string>"
 }
 ```
 
@@ -48,7 +48,7 @@ Allows to login the user - server sets refresh and access tokens in cookies
 **Response JSON for code: 202**
 ```json
 {
-    "message": "[message content]",
+    "message": "<string>",
     "access_exp": "<int>",
     "refresh_exp": "<int>"
 }
@@ -57,7 +57,7 @@ Allows to login the user - server sets refresh and access tokens in cookies
 **Response JSON for codes: 400, 401, 500**
 ```json
 {
-    "message": "[message content]"
+    "message": "<string>"
 }
 ```
 
@@ -68,7 +68,7 @@ Allows to refresh access token - server sets new access token in cookies
 **Response JSON for code: 200**
 ```json
 {
-    "message": "[message content]",
+    "message": "<string>",
     "access_exp": "<int>"
 }
 ```
@@ -76,7 +76,7 @@ Allows to refresh access token - server sets new access token in cookies
 **Response JSON for codes: 401, 403, 500**
 ```json
 {
-    "message": "[message content]"
+    "message": "<string>"
 }
 ```
 
@@ -87,7 +87,7 @@ Allows to retrieve logged in user data
 **Response JSON for code: 200**
 ```json
 {
-    "message": "[message content]",
+    "message": "<string>",
     "login_name": "<string>"
 }
 ```
@@ -95,7 +95,7 @@ Allows to retrieve logged in user data
 **Response JSON for codes: 401, 403, 500**
 ```json
 {
-    "message": "[message content]"
+    "message": "<string>"
 }
 ```
 
@@ -106,7 +106,7 @@ Allows to logout the user - server removes tokens from cookies
 **Response JSON for code: 200**
 ```json
 {
-    "message": "[message content]"
+    "message": "<string>"
 }
 ```
 
