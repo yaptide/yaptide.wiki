@@ -7,10 +7,10 @@
 #### Method `GET`
 Allows to check if server is alive.
 
-##### Parameters:
+**Parameters:**
 None
 
-##### Response JSON:
+**Response JSON:**
 Successful response (code 200)
 ```json
 {
@@ -24,9 +24,13 @@ Successful response (code 200)
 #### Method `PUT`
 Allows registration of new users
 
-##### Request JSON:
-
-##### Response JSON:
+**Request JSON:**
+```json
+{
+    "message": "User created"
+}
+```
+**Response JSON:**
 Successful response (code 201)
 ```json
 {
