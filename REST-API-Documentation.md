@@ -29,19 +29,27 @@ Allows registration of new users
 ##### Response JSON:
 Successful response (code 201)
 ```json
+{
     "message": "User created"
+}
 ```
 Validation error (code 400)
 ```json
+{
     "message": "Wrong data provided"
+}
 ```
 User existing error (code 403)
 ```json
+{
     "message": "User existing"
+}
 ```
 Server error (code 500)
 ```json
+{
     "message": "Internal server error"
+}
 ```
 
 ### Route `'/auth/login'`
