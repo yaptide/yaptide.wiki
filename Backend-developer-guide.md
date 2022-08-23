@@ -110,3 +110,13 @@ python yaptide/examples/call_api_example.py --port 46249
 ```
 
 # TODO - how to connect the frontend to the backend
+
+Clone frontend repo
+```
+npm install
+```
+
+Then
+```
+REACT_APP_BACKEND_URL=http://localhost:46249 npm run start
+```
