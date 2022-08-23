@@ -7,8 +7,7 @@
 #### Method `GET`
 Allows to check if server is alive.
 
-**Response JSON:**
-Code 200
+**Response JSON for code: 200**
 ```json
 {
     "message": "Hello world!"
@@ -28,8 +27,7 @@ Allows registration of new users
     "password": "<string>"
 }
 ```
-**Response JSON:**
-Codes: 201, 400, 403, 500
+**Response JSON for codes: 201, 400, 403, 500**
 ```json
 {
     "message": "[message content]"
@@ -38,7 +36,7 @@ Codes: 201, 400, 403, 500
 
 ### Route `'/auth/login'`
 #### Method `POST`
-Allows user to login - server sets refresh and access tokens in cookies
+Allows to login the user - server sets refresh and access tokens in cookies
 
 **Request JSON:**
 ```json
@@ -47,16 +45,16 @@ Allows user to login - server sets refresh and access tokens in cookies
     "password": "<string>"
 }
 ```
-**Response JSON:**
-Code 202
+**Response JSON for code: 202**
 ```json
 {
-    "message": "Successfully logged in"
+    "message": "[message content]",
     "access_exp": "<int>",
-    "refresh_exp": "<int>",
+    "refresh_exp": "<int>"
 }
 ```
-Codes 400, 401, 500
+
+**Response JSON for codes: 400, 401, 500**
 ```json
 {
     "message": "[message content]"
@@ -64,10 +62,53 @@ Codes 400, 401, 500
 ```
 
 ### Route `'/auth/refresh'`
+#### Method `GET`
+Allows to refresh access token - server sets new access token in cookies
+
+**Response JSON for code: 200**
+```json
+{
+    "message": "[message content]",
+    "access_exp": "<int>"
+}
+```
+
+**Response JSON for codes: 401, 403, 500**
+```json
+{
+    "message": "[message content]"
+}
+```
 
 ### Route `'/auth/status'`
+#### Method `GET`
+Allows to retrieve logged in user data
+
+**Response JSON for code: 200**
+```json
+{
+    "message": "[message content]",
+    "login_name": "<string>"
+}
+```
+
+**Response JSON for codes: 401, 403, 500**
+```json
+{
+    "message": "[message content]"
+}
+```
 
 ### Route `'/auth/logout'`
+#### Method `DELETE`
+Allows to logout the user - server removes tokens from cookies
+
+**Response JSON for code: 200**
+```json
+{
+    "message": "[message content]"
+}
+```
 
 ## Simulation Routes
 
