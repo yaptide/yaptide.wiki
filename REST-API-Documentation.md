@@ -2,9 +2,15 @@
 
 ## Hello World
 
-### `/`
+### Route `/`
 This route allows to check if server is alive.
-#### `GET`
+#### Method `GET`
+#####Response code: 200
+```json
+{
+    'message': 'Hello world!'
+}
+```
 
 ## Authorisation Routes
 
