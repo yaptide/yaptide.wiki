@@ -7,9 +7,6 @@
 #### Method `GET`
 Allows to check if server is alive.
 
-**Parameters:**
-None
-
 **Response JSON:**
 Code 200
 ```json
