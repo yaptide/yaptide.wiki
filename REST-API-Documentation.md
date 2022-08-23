@@ -2,7 +2,7 @@
 
 ## Hello World
 
-### Route `/`
+### Route `'/'`
 
 #### Method `GET`
 Allows to check if server is alive.
