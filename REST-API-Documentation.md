@@ -114,11 +114,116 @@ Allows to logout the user - server removes tokens from cookies
 ### TODO
 ## User Routes
 ### TODO
+
 ## Plgrid Routes
 ### `'/plgrid/jobs'`
+Each request requires `PROXY` header
+
 #### Method `POST`
-##### TODO
+Allows for job submission
+
+**Request JSON:**
+```json
+{
+    "beam.dat": "<string>",
+    "detect.dat": "<string>",
+    "geo.dat": "<string>",
+    "mat.dat": "<string>",
+    "nodes": "<int>",
+    "ntasks": "<int>",
+    "walltime": {
+        "hours": "<int>",
+        "minutes": "<int>",
+        "seconds": "<int>"
+    }
+    "account": "<string>"
+}
+```
+
+**Response JSON for code: 201**
+```json
+{
+  "job_id": "<string>",
+  "job_status": "<string>",
+  "message": "<string>"
+}
+```
+
+**Response JSON for code: 400**
+```json
+{
+  "message": "<string>"
+}
+```
+
+**Response JSON for codes: 408, 422, 500**
+```json
+{
+  "exit_code": "<int>",
+  "output": "<string>",
+  "message": "<string>"
+}
+```
 #### Method `GET`
-##### TODO
+Allows for getting job status and results
+
+**Request parameters:**
+```
+job_id: <string>
+```
+
+**Response JSON for code: 200**
+```json
+{
+  "job_id": "<string>",
+  "job_status": "<string>",
+  "job_result": "<dict>",
+  "message": "<string>"
+}
+``` `job_result` is returned only, when job status is FINISHED
+
+**Response JSON for code: 400**
+```json
+{
+  "message": "<string>"
+}
+```
+
+**Response JSON for codes: 404, 408, 500**
+```json
+{
+  "exit_code": "<int>",
+  "output": "<string>",
+  "message": "<string>"
+}
+```
 #### Method `DELETE`
-##### TODO
+Allows for cancel job
+
+**Request parameters:**
+```
+job_id: <string>
+```
+
+**Response JSON for code: 204**
+```json
+{
+  "message": "<string>"
+}
+```
+
+**Response JSON for code: 400**
+```json
+{
+  "message": "<string>"
+}
+```
+
+**Response JSON for codes: 404, 408, 500**
+```json
+{
+  "exit_code": "<int>",
+  "output": "<string>",
+  "message": "<string>"
+}
+```
