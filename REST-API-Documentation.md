@@ -117,10 +117,9 @@ Allows to logout the user - server removes tokens from cookies
 
 ## Plgrid Routes
 ### `'/plgrid/jobs'`
-Each request requires `PROXY` header
 
 #### Method `POST`
-Allows for job submission
+Allows for job submission, requires `PROXY` header.
 
 **Request JSON:**
 ```json
@@ -165,7 +164,7 @@ Allows for job submission
 }
 ```
 #### Method `GET`
-Allows for getting job status and results
+Allows for getting job status and results, requires `PROXY` header.
 
 **Request parameters:**
 ```
@@ -199,7 +198,7 @@ job_id: <string>
 }
 ```
 #### Method `DELETE`
-Allows for cancel job
+Allows for job cancelation, requires `PROXY` header.
 
 **Request parameters:**
 ```
