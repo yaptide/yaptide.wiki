@@ -180,7 +180,8 @@ job_id: <string>
   "job_result": "<dict>",
   "message": "<string>"
 }
-``` `job_result` is returned only, when job status is FINISHED
+```
+`job_result` is returned only, when job status is FINISHED
 
 **Response JSON for code: 400**
 ```json
