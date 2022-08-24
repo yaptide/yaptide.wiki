@@ -116,7 +116,7 @@ Allows to logout the user - server removes tokens from cookies
 ### TODO
 
 ## Plgrid Routes
-### `'/plgrid/jobs'`
+### Route `'/plgrid/jobs'`
 
 #### Method `POST`
 Allows for job submission, requires `PROXY` header.
