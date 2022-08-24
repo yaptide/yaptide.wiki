@@ -111,14 +111,14 @@ Allows to logout the user - server removes tokens from cookies
 ```
 
 ## Simulation Routes
-###TODO
+### TODO
 ## User Routes
-###TODO
+### TODO
 ## Plgrid Routes
 ### `'/plgrid/jobs'`
 #### Method `POST`
-#####TODO
+##### TODO
 #### Method `GET`
-#####TODO
+##### TODO
 #### Method `DELETE`
-#####TODO
+##### TODO
