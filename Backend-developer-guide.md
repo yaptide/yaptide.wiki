@@ -1,18 +1,5 @@
 # Common
 
-## Visual Studio Code SSH targets
-
-```bash
-Host C3_frontend
-  HostName 149.156.182.181
-  User ubuntu
-
-Host C3_backend
-  HostName 30.30.30.8
-  ProxyJump C3_frontend
-  User ubuntu
-```
-
 ## Disk space
 
 Check if there is enough disk space for development (min 5 GB), call `df -h` if needed.
