@@ -1,3 +1,4 @@
+
 # Routes
 
 ## Hello World
@@ -110,61 +111,51 @@ Allows to logout the user - server removes tokens from cookies
 }
 ```
 
-## Simulation Routes
-### TODO
 ## User Routes
 ### TODO
 
-## Plgrid Routes
-### Route `'/plgrid/jobs'`
+## Jobs Routes
+### Route `'/jobs/direct'` and `'/jobs/batch'`
+Most API for these routes are the same, that's why they are grouped together.
 
 #### Method `POST`
-Allows for job submission, requires `PROXY` header.
-
+Allows for submitting jobs.
 **Request JSON:**
 ```json
 {
-    "beam.dat": "<string>",
-    "detect.dat": "<string>",
-    "geo.dat": "<string>",
-    "mat.dat": "<string>",
-    "nodes": "<int>",
-    "ntasks": "<int>",
-    "walltime": {
-        "hours": "<int>",
-        "minutes": "<int>",
-        "seconds": "<int>"
-    }
-    "account": "<string>"
+    "jobs": "<int>",
+    "sim_data": "<dict>"		# described below
+    "batch_options": "<dict>"	# works only for '/jobs/batch' endpoint
 }
 ```
 
-**Response JSON for code: 201**
+`"sim_data"` can be either a YAPTIDE project JSON or files' dictionary as follows:
 ```json
 {
-  "job_id": "<string>",
-  "job_status": "<string>",
-  "message": "<string>"
+	"beam.dat": "<string>",
+	"detect.dat": "<string>",
+	"geo.dat": "<string>",
+	"mat.dat": "<string>"
 }
 ```
 
-**Response JSON for code: 400**
+**Response JSON for code: 202**
 ```json
 {
-  "message": "<string>"
+	"job_id": "<string>",
+	"message": "<string>"
 }
 ```
 
-**Response JSON for codes: 408, 422, 500**
+**Response JSON for code: 400, 500**
 ```json
 {
-  "exit_code": "<int>",
-  "output": "<string>",
-  "message": "<string>"
+	"message": "<string>"
 }
 ```
+
 #### Method `GET`
-Allows for getting job status and results, requires `PROXY` header.
+Allows for getting job status and results.
 
 **Request parameters:**
 ```
@@ -174,27 +165,48 @@ job_id: <string>
 **Response JSON for code: 200**
 ```json
 {
-  "job_id": "<string>",
-  "job_status": "<string>",
-  "job_result": "<dict>",
-  "message": "<string>"
+	"message": "<string>"
+	"job_state": "<string>",				# can be "PENDING", "RUNNING", "COMPLETED" or "FAILED"
+	"result": "<dict>",						# if "job_state" is "COMPLETED"
+	"end_time": "<date>"					# if "job_state" is "COMPLETED"
+	"job_tasks_status": [
+		{
+			"task_id": "<int>"
+			"task_state": "<string>"		# can be "PENDING", "RUNNING", "COMPLETED" or "FAILED"
+			"simulated_primaries": "<int>"
+			"requested_primaries": "<int>"
+			"estimated_time": {				# if "task_state" is "RUNNING", optional
+				"hours": "<int>",
+				"minutes": "<int>",
+				"seconds": "<int>",
+			}
+			"run_time": {					# if "task_state" is "COMPLETED"
+				"hours": "<int>",
+				"minutes": "<int>",
+				"seconds": "<int>",
+			}
+		}
+	]
+	"error": "<string>"						# if "job_state" is "FAILED"
+	"logfile": "<string>"					# if "job_state" is "FAILED", optional
+	"input_files": "<string>"				# if "job_state" is "FAILED", optional
 }
 ```
-`job_result` is returned only, when job status is FINISHED
+`result` is returned only, when job status is FINISHED
 
-**Response JSON for code: 400**
+**Response JSON for code: 400, 500**
 ```json
 {
-  "message": "<string>"
+	"message": "<string>"
 }
 ```
 
-**Response JSON for codes: 404, 408, 500**
+**Response JSON for codes: 404, 408**
 ```json
 {
-  "exit_code": "<int>",
-  "output": "<string>",
-  "message": "<string>"
+	"exit_code": "<int>",
+	"output": "<string>",
+	"message": "<string>"
 }
 ```
 #### Method `DELETE`
@@ -208,22 +220,22 @@ job_id: <string>
 **Response JSON for code: 204**
 ```json
 {
-  "message": "<string>"
+	"message": "<string>"
 }
 ```
 
 **Response JSON for code: 400**
 ```json
 {
-  "message": "<string>"
+	"message": "<string>"
 }
 ```
 
 **Response JSON for codes: 404, 408, 500**
 ```json
 {
-  "exit_code": "<int>",
-  "output": "<string>",
-  "message": "<string>"
+	"exit_code": "<int>",
+	"output": "<string>",
+	"message": "<string>"
 }
 ```
