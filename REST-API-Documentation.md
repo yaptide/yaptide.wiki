@@ -124,12 +124,11 @@ Allows for submitting jobs.
 ```json
 {
     "jobs": "<int>",
-    "sim_data": "<dict>"		# described below
-    "batch_options": "<dict>"	# works only for '/jobs/batch' endpoint
+    "sim_data": "<dict>",
+    "batch_options": "<dict>"
 }
 ```
-
-`"sim_data"` can be either a YAPTIDE project JSON or files' dictionary as follows:
+`sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
 ```json
 {
 	"beam.dat": "<string>",
@@ -138,6 +137,7 @@ Allows for submitting jobs.
 	"mat.dat": "<string>"
 }
 ```
+`batch_options` works only for `/jobs/batch` endpoint
 
 **Response JSON for code: 202**
 ```json
@@ -166,33 +166,40 @@ job_id: <string>
 ```json
 {
 	"message": "<string>"
-	"job_state": "<string>",				# can be "PENDING", "RUNNING", "COMPLETED" or "FAILED"
-	"result": "<dict>",						# if "job_state" is "COMPLETED"
-	"end_time": "<date>"					# if "job_state" is "COMPLETED"
+	"job_state": "<string>",
+	"result": "<dict>",
+	"end_time": "<date>",
 	"job_tasks_status": [
 		{
 			"task_id": "<int>"
-			"task_state": "<string>"		# can be "PENDING", "RUNNING", "COMPLETED" or "FAILED"
+			"task_state": "<string>"
 			"simulated_primaries": "<int>"
 			"requested_primaries": "<int>"
-			"estimated_time": {				# if "task_state" is "RUNNING", optional
+			"estimated_time": {
 				"hours": "<int>",
 				"minutes": "<int>",
 				"seconds": "<int>",
 			}
-			"run_time": {					# if "task_state" is "COMPLETED"
+			"run_time": {
 				"hours": "<int>",
 				"minutes": "<int>",
 				"seconds": "<int>",
 			}
 		}
 	]
-	"error": "<string>"						# if "job_state" is "FAILED"
-	"logfile": "<string>"					# if "job_state" is "FAILED", optional
-	"input_files": "<string>"				# if "job_state" is "FAILED", optional
+	"error": "<string>"
+	"logfile": "<string>"
+	"input_files": "<dict>"
 }
 ```
-`result` is returned only, when job status is FINISHED
+Possible `job_state` and `task_state` are: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`.
+`result` is returned only, when `job_state` is `COMPLETED`.
+`end_time` is returned only, when `job_state` is `COMPLETED`.
+`estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time.
+`run_time` is returned only, when `task_state` is `COMPLETED`.
+`error` is returned only, when `job_state` is `FAILED`.
+`logfile` is `OPTIONAL`.
+`input_files` is `OPTIONAL`.
 
 **Response JSON for code: 400, 500**
 ```json
