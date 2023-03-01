@@ -128,7 +128,7 @@ Allows for submitting jobs.
     "batch_options": "<dict>"
 }
 ```
-`sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
+* `sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
 ```json
 {
 	"beam.dat": "<string>",
@@ -137,7 +137,7 @@ Allows for submitting jobs.
 	"mat.dat": "<string>"
 }
 ```
-`batch_options` works only for `/jobs/batch` endpoint
+* `batch_options` works only for `/jobs/batch` endpoint
 
 **Response JSON for code: 202**
 ```json
@@ -193,13 +193,13 @@ job_id: <string>
 }
 ```
 Possible `job_state` and `task_state` are: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`.
-`result` is returned only, when `job_state` is `COMPLETED`.
-`end_time` is returned only, when `job_state` is `COMPLETED`.
-`estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time.
-`run_time` is returned only, when `task_state` is `COMPLETED`.
-`error` is returned only, when `job_state` is `FAILED`.
-`logfile` is `OPTIONAL`.
-`input_files` is `OPTIONAL`.
+* `result` is returned only, when `job_state` is `COMPLETED`.
+* `end_time` is returned only, when `job_state` is `COMPLETED`.
+* `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time.
+* `run_time` is returned only, when `task_state` is `COMPLETED`.
+* `error` is returned only, when `job_state` is `FAILED`.
+* `logfile` is `OPTIONAL`.
+* `input_files` is `OPTIONAL`.
 
 **Response JSON for code: 400, 500**
 ```json
