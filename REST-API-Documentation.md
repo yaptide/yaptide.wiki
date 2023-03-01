@@ -1,4 +1,5 @@
 
+
 # Routes
 
 ## Hello World
@@ -137,7 +138,7 @@ Allows for submitting jobs.
 	"mat.dat": "<string>"
 }
 ```
-* `batch_options` works only for `/jobs/batch` endpoint
+* `batch_options` works only for `/jobs/batch` endpoint.
 
 **Response JSON for code: 202**
 ```json
@@ -192,13 +193,13 @@ job_id: <string>
 	"input_files": "<dict>"
 }
 ```
-Possible `job_state` and `task_state` are: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`.
-* `result` is returned only, when `job_state` is `COMPLETED`.
-* `end_time` is returned only, when `job_state` is `COMPLETED`.
-* `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time.
-* `run_time` is returned only, when `task_state` is `COMPLETED`.
-* `error` is returned only, when `job_state` is `FAILED`.
-* `logfile` is `OPTIONAL`.
+* `job_state` and `task_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
+* `result` is returned only, when `job_state` is `COMPLETED`,
+* `end_time` is returned only, when `job_state` is `COMPLETED`,
+* `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time,
+* `run_time` is returned only, when `task_state` is `COMPLETED`,
+* `error` is returned only, when `job_state` is `FAILED`,
+* `logfile` is `OPTIONAL`,
 * `input_files` is `OPTIONAL`.
 
 **Response JSON for code: 400, 500**
