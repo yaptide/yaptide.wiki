@@ -121,13 +121,60 @@ Allows for getting job status and results.
 
 **Request parameters:**
 ```
-page_size: <string>
-page_idx: <string>
-order_by: <string>
-order_type: <string>
+page_size?: <string>
+page_idx?: <string>
+order_by?: <string>
+order_type?: <string>
+```
+ * `page_size` specifies the page size from range `[0,100]` - incorrect or non provided value will result in sending page with size `10`,
+ * `page_idx` specifies the page index to be send - incorrect or non provided value will result in sending page with index `0`,
+ * `order_by` specifies the parameter by which pages are sorted, available are `start_time` or `end_time` - incorrect or non provided value will result in sending page sorted by `start_time`,
+ * `order_type` specifies the order in which pages are sorted, available are `ascend` or `descend` - incorrect or non provided value will result in sending page sorted by `ascend`,
+
+**Response JSON for code: 200**
+```
+{
+	"message": <string>,
+	"page_count": <int>,
+	"simulations_count": <int>,
+	"simulations": [
+		{
+			"title": <string>,
+			"job_id": <string>,
+			"start_time": <date>,
+			"end_time": <date>|NULL,
+			"metadata": {
+				"platform": <string>,
+				"server": <string>,
+				"input_type": <string>,
+				"sim_type": <string>
+			}
+		}
+	]
+}
+```
+ * `page_count` returns the number of available pages,
+ * `simulations_count` returns the number of owned simulations,
+ * `simulations` is a list of simulations returned in requested page,
+ * * `title` custom title set to for this simulation
+ * * `job_id` id of the job
+ * * `start_time` starting time of the simulation
+ * * `end_time` ending time of the simulation - if it is still running the value is NULL
+ * * `metadata` static additional informations
+ * * * `platform` specifies platform on which simulation is running, can be `DIRECT` or `BATCH`
+ * * * `server` specifies platform on which simulation is running, can be `DIRECT` or `BATCH`
+ * * * `input_type` specifies input which was used to run simulation, can be `YAPTIDE_PROJECT` or `INPUT_FILES`
+ * * * `sim_type` specifies simulator which was used to run simulation, can be `SHIELDHIT` or `DUMMY`
+
+**Response JSON for code: 400, 500**
+```
+{
+	"message": <string>
+}
 ```
 
 ### Route `'/user/update'`
+Not useful for the moment
 
 ## Jobs Routes
 ### Route `'/jobs/direct'` and `'/jobs/batch'`
@@ -138,16 +185,16 @@ Allows for submitting jobs.
 **Request JSON:**
 ```
 {
-    "ntasks": <int>,
-    "title": <string>,
-    "sim_type": <string>,
+    "ntasks"?: <int>,
+    "title"?: <string>,
+    "sim_type"?: <string>,
     "sim_data": <dict>,
-    "batch_options": <dict>
+    "batch_options"?: <dict>
 }
 ```
- * `ntasks` specifies number of parallel tasks to be run,
- * `title` custom title set to for this simulation,
- * `sim_type` specifies simulator type, can be `shieldhit` or `dummy`,
+ * `ntasks` specifies number of parallel tasks to be run, default is maximum available for `'/jobs/direct'` and 1 for `'/jobs/batch'`,
+ * `title` custom title set to for this simulation, default is `workspace`,
+ * `sim_type` specifies simulator type, can be `shieldhit` or `dummy`, default is `shieldhit`,
  * `sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
 ```
 {
@@ -160,14 +207,14 @@ Allows for submitting jobs.
  * `batch_options` works only for `/jobs/batch` endpoint and should have this structure:
 ```
 {
-	"advanced": <string>,
-	"cmd_options": <dict>
+	"advanced"?: <string>,
+	"cmd_options"?: <dict>
 }
 ```
-* `advanced` is a header for `batch.sh` file run on cluster, `OPTIONAL`
-* `cmd_options` is a dictionary of command lines used while running `batch.sh`, if 2 same parameters are specified in both `cmd_options` and `advanced`, `cmd_options` are more important for the SLURM, so parameters from `advanced` will ignored, `OPTIONAL`
-* available options can be found here: https://slurm.schedmd.com/sbatch.html
-* NOTE: if `batch_options` is empty, SLURM will run `batch.sh` with default settings
+* * `advanced` is a header for `batch.sh` file run on SLURM
+* * `cmd_options` is a dictionary of command lines used while running `batch.sh`. Pairs should be option name as key and option value as value. If 2 same parameters are specified in both `cmd_options` and `advanced`, `cmd_options` are more important for the SLURM, so parameters from `advanced` will ignored
+* * available options can be found here: https://slurm.schedmd.com/sbatch.html
+* * NOTE: if `batch_options` is not provided, SLURM will run `batch.sh` with default settings
 
 **Response JSON for code: 202**
 ```
@@ -197,28 +244,28 @@ job_id: <string>
 {
 	"message": <string>
 	"job_state": <string>,
-	"result": <dict>,
+	"result"?: <dict>,
 	"job_tasks_status": [
 		{
 			"task_id": <int>
 			"task_state": <string>
-			"simulated_primaries": <int>
-			"requested_primaries": <int>
-			"estimated_time": {
+			"simulated_primaries"?: <int>
+			"requested_primaries"?: <int>
+			"estimated_time"?: {
 				"hours": <int>,
 				"minutes": <int>,
 				"seconds": <int>,
 			}
-			"run_time": {
+			"run_time"?: {
 				"hours": <int>,
 				"minutes": <int>,
 				"seconds": <int>,
 			}
 		}
 	]
-	"error": <string>
-	"logfile": <string>
-	"input_files": <dict>
+	"error"?: <string>
+	"logfile"?: <string>
+	"input_files"?: <dict>
 }
 ```
 * `job_state` and `task_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
@@ -227,8 +274,8 @@ job_id: <string>
 * `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time,
 * `run_time` is returned only, when `task_state` is `COMPLETED`,
 * `error` is returned only, when `job_state` is `FAILED`,
-* `logfile` is `OPTIONAL`,
-* `input_files` is `OPTIONAL`.
+* `logfile`,
+* `input_files`.
 
 **Response JSON for code: 400, 500**
 ```
