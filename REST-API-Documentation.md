@@ -1,5 +1,7 @@
 
 
+
+
 # Routes
 
 ## Hello World
@@ -10,7 +12,7 @@
 Allows to check if server is alive.
 
 **Response JSON for code: 200**
-```json
+```
 {
     "message": "Hello world!"
 }
@@ -23,16 +25,16 @@ Allows to check if server is alive.
 Allows registration of new users
 
 **Request JSON:**
-```json
+```
 {
-    "login_name": "<string>",
-    "password": "<string>"
+    "username": <string>,
+    "password": <string>
 }
 ```
 **Response JSON for codes: 201, 400, 403, 500**
-```json
+```
 {
-    "message": "<string>"
+    "message": <string>
 }
 ```
 
@@ -41,25 +43,25 @@ Allows registration of new users
 Allows to login the user - server sets refresh and access tokens in cookies
 
 **Request JSON:**
-```json
+```
 {
-    "login_name": "<string>",
-    "password": "<string>"
+    "username": <string>,
+    "password": <string>
 }
 ```
 **Response JSON for code: 202**
-```json
+```
 {
-    "message": "<string>",
-    "access_exp": "<int>",
-    "refresh_exp": "<int>"
+    "message": <string>,
+    "access_exp": <int>,
+    "refresh_exp": <int>
 }
 ```
 
 **Response JSON for codes: 400, 401, 500**
-```json
+```
 {
-    "message": "<string>"
+    "message": <string>
 }
 ```
 
@@ -68,17 +70,17 @@ Allows to login the user - server sets refresh and access tokens in cookies
 Allows to refresh access token - server sets new access token in cookies
 
 **Response JSON for code: 200**
-```json
+```
 {
-    "message": "<string>",
-    "access_exp": "<int>"
+    "message": <string>,
+    "access_exp": <int>
 }
 ```
 
 **Response JSON for codes: 401, 403, 500**
-```json
+```
 {
-    "message": "<string>"
+    "message": <string>
 }
 ```
 
@@ -87,17 +89,17 @@ Allows to refresh access token - server sets new access token in cookies
 Allows to retrieve logged in user data
 
 **Response JSON for code: 200**
-```json
+```
 {
-    "message": "<string>",
-    "login_name": "<string>"
+    "message": <string>,
+    "username": <string>
 }
 ```
 
 **Response JSON for codes: 401, 403, 500**
-```json
+```
 {
-    "message": "<string>"
+    "message": <string>
 }
 ```
 
@@ -106,14 +108,26 @@ Allows to retrieve logged in user data
 Allows to logout the user - server removes tokens from cookies
 
 **Response JSON for code: 200**
-```json
+```
 {
-    "message": "<string>"
+    "message": <string>
 }
 ```
 
 ## User Routes
-### TODO
+### Route `'/user/simulations'`
+#### Method `GET`
+Allows for getting job status and results.
+
+**Request parameters:**
+```
+page_size: <string>
+page_idx: <string>
+order_by: <string>
+order_type: <string>
+```
+
+### Route `'/user/update'`
 
 ## Jobs Routes
 ### Route `'/jobs/direct'` and `'/jobs/batch'`
@@ -122,36 +136,51 @@ Most API for these routes are the same, that's why they are grouped together.
 #### Method `POST`
 Allows for submitting jobs.
 **Request JSON:**
-```json
+```
 {
-    "jobs": "<int>",
-    "sim_data": "<dict>",
-    "batch_options": "<dict>"
+    "ntasks": <int>,
+    "title": <string>,
+    "sim_type": <string>,
+    "sim_data": <dict>,
+    "batch_options": <dict>
 }
 ```
-* `sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
-```json
+ * `ntasks` specifies number of parallel tasks to be run,
+ * `title` custom title set to for this simulation,
+ * `sim_type` specifies simulator type, can be `shieldhit` or `dummy`,
+ * `sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
+```
 {
-	"beam.dat": "<string>",
-	"detect.dat": "<string>",
-	"geo.dat": "<string>",
-	"mat.dat": "<string>"
+	"beam.dat": <string>,
+	"detect.dat": <string>,
+	"geo.dat": <string>,
+	"mat.dat": <string>
 }
 ```
-* `batch_options` works only for `/jobs/batch` endpoint.
+ * `batch_options` works only for `/jobs/batch` endpoint and should have this structure:
+```
+{
+	"advanced": <string>,
+	"cmd_options": <dict>
+}
+```
+* `advanced` is a header for `batch.sh` file run on cluster, `OPTIONAL`
+* `cmd_options` is a dictionary of command lines used while running `batch.sh`, if 2 same parameters are specified in both `cmd_options` and `advanced`, `cmd_options` are more important for the SLURM, so parameters from `advanced` will ignored, `OPTIONAL`
+* available options can be found here: https://slurm.schedmd.com/sbatch.html
+* NOTE: if `batch_options` is empty, SLURM will run `batch.sh` with default settings
 
 **Response JSON for code: 202**
-```json
+```
 {
-	"job_id": "<string>",
-	"message": "<string>"
+	"job_id": <string>,
+	"message": <string>
 }
 ```
 
 **Response JSON for code: 400, 500**
-```json
+```
 {
-	"message": "<string>"
+	"message": <string>
 }
 ```
 
@@ -164,33 +193,32 @@ job_id: <string>
 ```
 
 **Response JSON for code: 200**
-```json
+```
 {
-	"message": "<string>"
-	"job_state": "<string>",
-	"result": "<dict>",
-	"end_time": "<date>",
+	"message": <string>
+	"job_state": <string>,
+	"result": <dict>,
 	"job_tasks_status": [
 		{
-			"task_id": "<int>"
-			"task_state": "<string>"
-			"simulated_primaries": "<int>"
-			"requested_primaries": "<int>"
+			"task_id": <int>
+			"task_state": <string>
+			"simulated_primaries": <int>
+			"requested_primaries": <int>
 			"estimated_time": {
-				"hours": "<int>",
-				"minutes": "<int>",
-				"seconds": "<int>",
+				"hours": <int>,
+				"minutes": <int>,
+				"seconds": <int>,
 			}
 			"run_time": {
-				"hours": "<int>",
-				"minutes": "<int>",
-				"seconds": "<int>",
+				"hours": <int>,
+				"minutes": <int>,
+				"seconds": <int>,
 			}
 		}
 	]
-	"error": "<string>"
-	"logfile": "<string>"
-	"input_files": "<dict>"
+	"error": <string>
+	"logfile": <string>
+	"input_files": <dict>
 }
 ```
 * `job_state` and `task_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
@@ -203,18 +231,18 @@ job_id: <string>
 * `input_files` is `OPTIONAL`.
 
 **Response JSON for code: 400, 500**
-```json
+```
 {
-	"message": "<string>"
+	"message": <string>
 }
 ```
 
 **Response JSON for codes: 404, 408**
-```json
+```
 {
-	"exit_code": "<int>",
-	"output": "<string>",
-	"message": "<string>"
+	"exit_code": <int>,
+	"output": <string>,
+	"message": <string>
 }
 ```
 #### Method `DELETE`
@@ -226,24 +254,24 @@ job_id: <string>
 ```
 
 **Response JSON for code: 204**
-```json
+```
 {
-	"message": "<string>"
+	"message": <string>
 }
 ```
 
 **Response JSON for code: 400**
-```json
+```
 {
-	"message": "<string>"
+	"message": <string>
 }
 ```
 
 **Response JSON for codes: 404, 408, 500**
-```json
+```
 {
-	"exit_code": "<int>",
-	"output": "<string>",
-	"message": "<string>"
+	"exit_code": <int>,
+	"output": <string>,
+	"message": <string>
 }
 ```
