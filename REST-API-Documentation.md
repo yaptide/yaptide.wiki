@@ -2,6 +2,7 @@
 
 
 
+
 # Routes
 
 ## Hello World
@@ -173,6 +174,28 @@ order_type?: <string>
 }
 ```
 
+### Route `'/user/clusters'`
+Returns clusters available for the user
+
+**Response JSON for code: 200**
+```
+{
+	"message": <string>,
+	"clusters": [
+		{
+			"cluster_name": <string>
+		}
+	]
+}
+```
+
+**Response JSON for code: 400, 500**
+```
+{
+	"message": <string>
+}
+```
+
 ### Route `'/user/update'`
 Not useful for the moment
 
@@ -207,10 +230,12 @@ Allows for submitting jobs.
  * `batch_options` works only for `/jobs/batch` endpoint and should have this structure:
 ```
 {
+	"cluster_name": <string>,
 	"advanced"?: <string>,
 	"cmd_options"?: <dict>
 }
 ```
+* * `cluster_name` stands for the cluster to be used to run simulation; it has to be one of available clusters for the user - check `'/user/clusters'` endpoint description
 * * `advanced` is a header for `batch.sh` file run on SLURM
 * * `cmd_options` is a dictionary of command lines used while running `batch.sh`. Pairs should be option name as key and option value as value. If 2 same parameters are specified in both `cmd_options` and `advanced`, `cmd_options` are more important for the SLURM, so parameters from `advanced` will ignored
 * * available options can be found here: https://slurm.schedmd.com/sbatch.html
