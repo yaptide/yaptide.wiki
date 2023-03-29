@@ -288,8 +288,8 @@ job_id: <string>
 			}
 		}
 	]
-	"error"?: <string>
-	"logfile"?: <string>
+	"error"?: <string>,
+	"logfiles"?: <dict>,
 	"input_files"?: <dict>
 }
 ```
@@ -299,7 +299,7 @@ job_id: <string>
 * `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time,
 * `run_time` is returned only, when `task_state` is `COMPLETED`,
 * `error` is returned only, when `job_state` is `FAILED`,
-* `logfile`,
+* `logfiles` has structure of lognames as keys and their contents as values and is returned only, when `job_state` is `FAILED` and only when error is related to simulation itself,
 * `input_files`.
 
 **Response JSON for code: 400, 500**
