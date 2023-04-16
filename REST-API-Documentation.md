@@ -231,13 +231,15 @@ Allows for submitting jobs.
 ```
 {
 	"cluster_name"?: <string>,
-	"advanced"?: <string>,
-	"cmd_options"?: <dict>
+	"array_options"?: <string>,
+	"array_header"?: <dict>,
+	"collect_options"?: <string>,
+	"collect_header"?: <dict>
 }
 ```
 * * `cluster_name` stands for the cluster to be used to run simulation; it has to be one of available clusters for the user - check `'/user/clusters'` endpoint description; if it is not provided or provided cluster name is incorrect, first available cluster will be used
-* * `advanced` is a header for `batch.sh` file run on SLURM
-* * `cmd_options` is a dictionary of command lines used while running `batch.sh`. Pairs should be option name as key and option value as value. If 2 same parameters are specified in both `cmd_options` and `advanced`, `cmd_options` are more important for the SLURM, so parameters from `advanced` will ignored
+* * `array_header` and `collect_header` are headers for files run on SLURM with sbatch
+* * `array_options` and `collect_options` are dictionaries of command line options used while running files with sbatch. Pairs should be option name as key and option value as value. If 2 same parameters are specified in both `options` and coresponding `header`,  parameters from `header` will be ignored because command line options are more important for the SLURM
 * * available options can be found here: https://slurm.schedmd.com/sbatch.html
 * * NOTE: if `batch_options` is not provided, SLURM will run `batch.sh` with default settings
 
