@@ -241,7 +241,7 @@ Allows for submitting jobs.
 * * `array_header` and `collect_header` are headers for files run on SLURM with sbatch
 * * `array_options` and `collect_options` are dictionaries of command line options used while running files with sbatch. Pairs should be option name as key and option value as value. If 2 same parameters are specified in both `options` and coresponding `header`,  parameters from `header` will be ignored because command line options are more important for the SLURM
 * * available options can be found here: https://slurm.schedmd.com/sbatch.html
-* * NOTE: if `batch_options` is not provided, SLURM will run `batch.sh` with default settings
+* * NOTE: if `batch_options` is not provided, SLURM will run both scripts with default settings
 
 **Response JSON for code: 202**
 ```
