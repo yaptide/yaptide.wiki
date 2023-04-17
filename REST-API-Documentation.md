@@ -232,10 +232,10 @@ Allows for submitting jobs.
 ```
 {
 	"cluster_name"?: <string>,
-	"array_options"?: <string>,
-	"array_header"?: <dict>,
-	"collect_options"?: <string>,
-	"collect_header"?: <dict>
+	"array_options"?: <dict>,
+	"array_header"?: <string>,
+	"collect_options"?: <dict>,
+	"collect_header"?: <string>
 }
 ```
 * * `cluster_name` stands for the cluster to be used to run simulation; it has to be one of available clusters for the user - check `'/user/clusters'` endpoint description; if it is not provided or provided cluster name is incorrect, first available cluster will be used
