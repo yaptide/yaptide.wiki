@@ -209,7 +209,7 @@ Allows for submitting jobs.
 **Request JSON:**
 ```
 {
-    "ntasks"?: <int>,
+    "ntasks": <int>,
     "title"?: <string>,
     "sim_type"?: <string>,
     "sim_data": <dict>,
