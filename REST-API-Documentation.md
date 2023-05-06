@@ -4,6 +4,7 @@
 
 
 
+
 # Routes
 
 ## Hello World
@@ -289,38 +290,28 @@ job_id: <string>
 {
 	"message": <string>
 	"job_state": <string>,
-	"result"?: <dict>,
 	"job_tasks_status": [
 		{
-			"task_id": <int>
 			"task_state": <string>
-			"simulated_primaries"?: <int>
-			"requested_primaries"?: <int>
+			"simulated_primaries": <int>
+			"requested_primaries": <int>
+			"last_update_time": <date>
 			"estimated_time"?: {
-				"hours": <int>,
-				"minutes": <int>,
-				"seconds": <int>,
-			}
-			"run_time"?: {
 				"hours": <int>,
 				"minutes": <int>,
 				"seconds": <int>,
 			}
 		}
 	]
-	"error"?: <string>,
-	"logfiles"?: <dict>,
-	"input_files"?: <dict>
 }
 ```
-* `job_state` and `task_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
-* `result` is returned only, when `job_state` is `COMPLETED`,
-* `end_time` is returned only, when `job_state` is `COMPLETED`,
-* `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time,
-* `run_time` is returned only, when `task_state` is `COMPLETED`,
-* `error` is returned only, when `job_state` is `FAILED`,
-* `logfiles` has structure of lognames as keys and their contents as values and is returned only, when `job_state` is `FAILED` and only when error is related to simulation itself,
-* `input_files`.
+* `job_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
+* `job_tasks_status` contains information about job's tasks:
+* * `task_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
+* * `simulated_primaries` - primaries already calculated by the task,
+* * `requested_primaries` - primaries to calculate for this task,
+* * `last_update_time` last time when task was updated,
+* * `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time.
 
 **Response JSON for code: 400, 500**
 ```
@@ -364,6 +355,63 @@ job_id: <string>
 {
 	"exit_code": <int>,
 	"output": <string>,
+	"message": <string>
+}
+```
+
+## Results Routes
+### Route `'/results/direct'` and `'/results/batch'`
+Most API for these routes are the same, that's why they are grouped together.
+
+#### Method `get`
+Allows for submitting jobs.
+**Request parameters:**
+```
+job_id: <string>
+```
+**Response JSON for code: 200**
+```
+{
+	"message": <string>
+	"result": <dict>,
+	"logfiles"?: <dict>,
+	"input_files"?: <dict>
+}
+```
+* `result`,
+* `input_json` - available only for `'/results/direct'` route,
+* `input_files` - available only for `'/results/direct'` route.
+
+**Response JSON for code: 400, 404, 500**
+```
+{
+	"message": <string>
+}
+```
+
+
+## Tasks Routes
+### Route `'/tasks/update'`
+Route dedicated for Backend internal communication
+
+#### Method `POST`
+Updates task state
+**Request JSON:**
+```
+{
+    "simulation_id": <int>,
+    "task_id": <string>,
+    "update_key": <string>,
+    "update_dict": <dict>
+}
+```
+* `simulation_id` id of task's parent simulation
+* `task_id` id task to update
+* `update_key` authentication key provided to tasks
+* `update_dict` dict containing update data
+**Response JSON for all codes**
+```
+{
 	"message": <string>
 }
 ```
