@@ -364,7 +364,7 @@ job_id: <string>
 Most API for these routes are the same, that's why they are grouped together.
 
 #### Method `get`
-Allows for submitting jobs.
+Allows getting results of the simulation
 **Request parameters:**
 ```
 job_id: <string>
