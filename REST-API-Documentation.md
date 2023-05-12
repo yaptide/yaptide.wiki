@@ -302,7 +302,10 @@ job_id: <string>
 				"seconds": <int>,
 			}
 		}
-	]
+	],
+        "error"?: <string>,
+        "logfiles"?: <dict>,
+        "input_files"?: <dict>,
 }
 ```
 * `job_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
@@ -311,7 +314,10 @@ job_id: <string>
 * * `simulated_primaries` - primaries already calculated by the task,
 * * `requested_primaries` - primaries to calculate for this task,
 * * `last_update_time` last time when task was updated,
-* * `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time.
+* * `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time;
+* `error` is returned when job state is `FAILED`,
+* `logfiles` are returned when job state is `FAILED` - available if simulation managed to generate them,
+* `input_files` are returned when job state is `FAILED`,
 
 **Response JSON for code: 400, 500**
 ```
@@ -374,12 +380,12 @@ job_id: <string>
 {
 	"message": <string>
 	"result": <dict>,
-	"logfiles"?: <dict>,
+	"input_json"?: <dict>,
 	"input_files"?: <dict>
 }
 ```
 * `result`,
-* `input_json` - available only for `'/results/direct'` route,
+* `input_json` - available only for `'/results/direct'` route and only if simulation was run with JSON input,
 * `input_files` - available only for `'/results/direct'` route.
 
 **Response JSON for code: 400, 404, 500**
