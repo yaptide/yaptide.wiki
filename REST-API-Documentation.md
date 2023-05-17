@@ -212,14 +212,14 @@ Allows for submitting jobs.
 {
     "ntasks": <int>,
     "title"?: <string>,
-    "sim_type"?: <string>,
+    "sim_type": <string>,
     "sim_data": <dict>,
     "batch_options"?: <dict>
 }
 ```
  * `ntasks` specifies number of parallel tasks to be run, default is maximum available for `'/jobs/direct'` and 1 for `'/jobs/batch'`,
  * `title` custom title set to for this simulation, default is `workspace`,
- * `sim_type` specifies simulator type, can be `shieldhit` or `dummy`, default is `shieldhit`,
+ * `sim_type` specifies simulator type, can be `shieldhit` or `dummy`,
  * `sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
 ```
 {
