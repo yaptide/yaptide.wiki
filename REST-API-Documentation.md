@@ -5,6 +5,7 @@
 
 
 
+
 # Routes
 
 ## Hello World
@@ -361,6 +362,40 @@ job_id: <string>
 {
 	"exit_code": <int>,
 	"output": <string>,
+	"message": <string>
+}
+```
+
+## Inputs Route
+### Route `'/inputs'`
+
+#### Method `get`
+Allows for retrieving input used to run simulation
+**Request parameters:**
+```
+job_id: <string>
+```
+**Response JSON for code: 200**
+```
+{
+	"message": <string>,
+	"input": {
+		"input_json"?: <dict>,
+		"input_files": <dict>,
+		"input_type": <string>,
+		"number_of_all_primaries": <int>
+	}
+}
+```
+* `input`:
+* * `input_json` - available only if simulation was run with JSON input,
+* * `input_files` - files used by simulation,
+* * `input_type` - simulation input type, can be: `editor` and `files`,
+* * `number_of_all_primaries` - requested number of all primaries ,
+
+**Response JSON for code: 400, 404, 500**
+```
+{
 	"message": <string>
 }
 ```
