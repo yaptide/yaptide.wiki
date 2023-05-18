@@ -401,8 +401,8 @@ job_id: <string>
 ```
 
 ## Results Routes
-### Route `'/results/direct'` and `'/results/batch'`
-Most API for these routes are the same, that's why they are grouped together.
+### Route `'/results'`
+Now it works properly only for simulations run on `direct`. Fetching results from `batch` will always end up with getting response with 400 status code.
 
 #### Method `get`
 Allows getting results of the simulation
@@ -413,15 +413,36 @@ job_id: <string>
 **Response JSON for code: 200**
 ```
 {
-	"message": <string>
-	"result": <dict>,
-	"input_json"?: <dict>,
-	"input_files"?: <dict>
+	"message": <string>,
+	"estimators": <list>
 }
 ```
-* `result`,
-* `input_json` - available only for `'/results/direct'` route and only if simulation was run with JSON input,
-* `input_files` - available only for `'/results/direct'` route.
+* `estimators` is a list of resulting estimators .
+
+**Response JSON for code: 400, 404, 500**
+```
+{
+	"message": <string>
+}
+```
+
+### Route `'/results/batch'`
+We weren't able to fully migrate `batch` results to new endpoint for now, so it is still required to use this endpoint
+
+#### Method `get`
+Allows getting results of the simulation
+**Request parameters:**
+```
+job_id: <string>
+```
+**Response JSON for code: 200**
+```
+{
+	"message": <string>,
+	"estimators": <list>
+}
+```
+* `estimators` is a list of resulting estimators.
 
 **Response JSON for code: 400, 404, 500**
 ```
