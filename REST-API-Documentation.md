@@ -212,16 +212,19 @@ Allows for submitting jobs.
 ```
 {
     "ntasks": <int>,
-    "title"?: <string>,
     "sim_type": <string>,
-    "sim_data": <dict>,
+    "title"?: <string>,
+    "input_type": <string>,
+    "input_files"?: <dict>,
+    "input_json"?: <dict>,
     "batch_options"?: <dict>
 }
 ```
  * `ntasks` specifies number of parallel tasks to be run, default is maximum available for `'/jobs/direct'` and 1 for `'/jobs/batch'`,
  * `title` custom title set to for this simulation, default is `workspace`,
  * `sim_type` specifies simulator type, can be `shieldhit` or `dummy`,
- * `sim_data` can be either a YAPTIDE project JSON or files' dictionary as follows:
+ * `input_type` specifies the type of sent input: `editor` or `files`,
+ * `input_files` is required if `input_type` is `files`, following format is expected:
 ```
 {
 	"beam.dat": <string>,
@@ -230,6 +233,7 @@ Allows for submitting jobs.
 	"mat.dat": <string>
 }
 ```
+* `input_json` is required if `input_type` is `editor`,
  * `batch_options` works only for `/jobs/batch` endpoint and should have this structure:
 ```
 {
@@ -304,9 +308,8 @@ job_id: <string>
 			}
 		}
 	],
-        "error"?: <string>,
-        "logfiles"?: <dict>,
-        "input_files"?: <dict>,
+    "error"?: <string>,
+    "logfiles"?: <dict>,
 }
 ```
 * `job_state` can be: `PENDING`, `RUNNING`, `COMPLETED` or `FAILED`,
@@ -317,8 +320,7 @@ job_id: <string>
 * * `last_update_time` last time when task was updated,
 * * `estimated_time` is returned only, when `task_state` is `RUNNING` - not always because estimation is prepared after some period of time;
 * `error` is returned when job state is `FAILED`,
-* `logfiles` are returned when job state is `FAILED` - available if simulation managed to generate them,
-* `input_files` are returned when job state is `FAILED`,
+* `logfiles` might be returned when job state is `FAILED` - available if simulation managed to generate them,
 
 **Response JSON for code: 400, 500**
 ```
@@ -330,8 +332,6 @@ job_id: <string>
 **Response JSON for codes: 404, 408**
 ```
 {
-	"exit_code": <int>,
-	"output": <string>,
 	"message": <string>
 }
 ```
